@@ -4,6 +4,15 @@ A small RAG system in Python for learning and local testing. It uses the standar
 
 You ask a question. The program finds the passages in your files that match it, hands them to a language model, and prints the model's answer.
 
+## Architecture
+
+The system runs in two phases. `ingest` prepares your documents once. `ask` runs on every question.
+
+    ingest:  data/*.txt --> chunk --> embed --> index.json
+    ask:     question --> embed --> find top 3 chunks --> prompt --> LLM --> answer [1] + sources
+
+![Architecture: documents are cut, stamped with numbers, and saved to index.json once; each question pulls the three closest chunks out and sends them to the LLM for an answer](docs/images/architecture.png)
+
 ## Quickstart
 
     brew install ollama
@@ -26,15 +35,6 @@ You ask a question. The program finds the passages in your files that match it, 
 | `rag.py` | Wires the other three into `ingest` and `ask` |
 
 `data/` holds the sample documents. Put your own `.txt` files there.
-
-## Architecture
-
-The system runs in two phases. `ingest` prepares your documents once. `ask` runs on every question.
-
-    ingest:  data/*.txt --> chunk --> embed --> index.json
-    ask:     question --> embed --> find top 3 chunks --> prompt --> LLM --> answer [1] + sources
-
-![Architecture: documents are cut, stamped with numbers, and saved to index.json once; each question pulls the three closest chunks out and sends them to the LLM for an answer](docs/images/architecture.png)
 
 ## Documentation
 
