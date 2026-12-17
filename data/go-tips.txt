@@ -1,0 +1,5 @@
+Goroutines are lightweight threads managed by the Go runtime. You start one with the go keyword in front of a function call.
+
+Channels let goroutines communicate. An unbuffered channel blocks the sender until a receiver is ready.
+
+The defer statement schedules a function call to run when the surrounding function returns. It is commonly used to close files.
